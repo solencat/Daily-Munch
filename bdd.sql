@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS user_identification(
     id_user_identification INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
     firstname VARCHAR(50) NOT NULL,
     lastname VARCHAR(50) NOT NULL,
-    size INT NOT NULL,
+    height INT NOT NULL,
     weight INT NOT NULL,
     email VARCHAR(50) NOT NULL UNIQUE,
     pass VARCHAR(100) NOT NULL,
