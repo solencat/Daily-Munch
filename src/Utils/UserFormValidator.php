@@ -24,7 +24,7 @@ class UserFormValidator
                 ->pipe("trim")
                 ->required("Le passe de confirmation doit être rempli")
                 ->satisfies(
-                    function($value, $input){
+                    function($value, $key, $input){
                         return isset($input["pass"]) && $value === $input["pass"];
                     },
                     "Les mots de passes ne correspondent pas"
