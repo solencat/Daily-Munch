@@ -30,3 +30,18 @@ CREATE TABLE IF NOT EXISTS log_weight(
    	    FOREIGN KEY(id_user_identification)
 		REFERENCES user_identification(id_user_identification)
 )ENGINE=INNODB;
+
+-- Aliment basé sur le retour d'OPEN FOOD FACTS
+CREATE TABLE IF NOT EXISTS food(
+    code VARCHAR(20) PRIMARY KEY NOT NULL,
+    name VARCHAR(150) NOT NULL,
+    kcal_100g DECIMAL(6,2) NOT NULL
+)ENGINE=INNODB;
+
+INSERT INTO role_access(id_role_access, name) VALUES
+    (1, 'ROLE_ADMIN'),
+    (2, 'ROLE_USER');
+
+INSERT INTO food (code, name, kcal_100g) VALUES
+    ("0001","Beurre", 754),
+    ("0024","Configure de Fraise", 500);
