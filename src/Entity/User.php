@@ -143,9 +143,9 @@ class User
         );
         
         // Setter les attributs
-        $newUser->setId($user["id_user"] ?? null);
+        $newUser->setId($user["id_user_identification"] ?? null);
         $newUser->setCreatedAt(new \DateTimeImmutable($user["created_at"] ?? "") ?? null);
-        $newUser->setRole($user["role"] ?? 2);
+        $newUser->setRole($user["id_role_access"] ?? 2);
 
         return $newUser;
     }
