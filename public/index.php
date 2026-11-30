@@ -17,12 +17,14 @@ $dotenv->load();
 use App\Controller\HomeController;
 use App\Controller\UserController;
 use App\Controller\ToolController;
+use App\Controller\FoodController;
 
 
 // Instanciation des controllers
 $homeController = new HomeController();
 $userController = new UserController();
 $toolController = new ToolController();
+$foodController = new FoodController();
 
 
 // Routage depuis le path
@@ -41,6 +43,9 @@ switch ($path) {
         break;
     case '/logout':
         $userController->logout();
+        break;
+    case '/meal':
+        $foodController->meal();
         break;
     case '/bmi':
         $toolController->bmi();

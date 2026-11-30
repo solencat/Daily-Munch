@@ -43,5 +43,11 @@ INSERT INTO role_access(id_role_access, name) VALUES
     (2, 'ROLE_USER');
 
 INSERT INTO food (code, name, kcal_100g) VALUES
-    ("0001","Beurre", 754),
-    ("0024","Configure de Fraise", 500);
+    ("0001","Beurre", 754.21),
+    ("0024","Confiture de Fraise", 545.79);
+
+SHOW DATABASES;
+SELECT * FROM user_identification;
+SELECT * FROM role_access;
+SELECT * FROM log_weight;
+SELECT * FROM food;

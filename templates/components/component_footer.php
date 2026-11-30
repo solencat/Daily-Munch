@@ -8,7 +8,7 @@
 
         <ul class="footer-nav-link">
             <li>
-                <a href="./repas.html">REPAS</a>
+                <a href="./meal">REPAS</a>
             </li>
             <li>
                 <a href="./mes-repas.html">Mes repas</a>

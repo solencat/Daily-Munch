@@ -15,7 +15,7 @@
                 >ACCUEIL</a>
             </li>
             <li>
-                <a href="./repas.html">REPAS</a>
+                <a href="./meal">REPAS</a>
             </li>
             <li>
                 <a href="./outils.html">OUTILS</a>
