@@ -3,12 +3,52 @@
 namespace App\Controller;
 
 use App\Controller\AbstractController;
+use App\Repository\FoodRepository;
+use Lemmon\Validator\Validator;
 
 class FoodController extends AbstractController
 {
+    private FoodRepository $foodRepository;
+
+    public function __construct(){
+        $this->foodRepository = new FoodRepository();
+    }
+
     //Méthode qui affiche la page d'accueil
     public function meal(): mixed
     {
-        return $this->render('Repas', 'Enregistrer son repas - Food Logging');
+        $data = [];
+
+        //redirection vers accueil si non connecté
+        if (!isset($_SESSION["user"])) {
+            header('Location:/');
+        }
+
+        //Tester si le formulaire est soumis
+        if (isset($_POST["submit"])) {
+
+            // Validation des données
+            $schema = Validator::isAssociative([
+                "query" => Validator::isString()
+                    ->pipe("trim")
+                    ->notempty("Recherche vide")
+                    ->required("Pas d'entrée reçu")
+                    ->minLength(3, "La recherche doit faire au moins 3 caractères de long")
+            ]);
+
+            [$valid, $validatedData, $errors] = $schema->tryValidate($_POST);
+
+            if (!$valid) {
+                foreach ($errors as $error) {
+                    $data["errors"] = $data["errors"] . $error->getMessage() . PHP_EOL;
+                }
+            } else {
+                $data["suggestions"] = $this->foodRepository->searchFood($validatedData["query"]);
+            }
+
+           
+        }
+
+        return $this->render('Repas', 'Enregistrer son repas - Food Logging', $data);
     }
 }

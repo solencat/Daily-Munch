@@ -5,7 +5,7 @@ namespace App\Entity;
 class Food{
 
 // Attributes
-    private string $code;
+    private ?string $code;
     private string $name;
     private float $kcal_100g;
 
