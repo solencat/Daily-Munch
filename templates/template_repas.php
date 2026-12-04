@@ -23,8 +23,20 @@
         <section id="meal">
             <form action="" method="post">
                 <label for="query">Rechercher</label>
-                <input type="text" name="query" id="query" placeholder="Confiture, Steak Haché, Frites...">
-                <button type="submit">Chercher</button>
+                <input type="text" name="query" id="query" placeholder="Confiture, Steak Haché, Frites..." value=<?= htmlspecialchars($data["food"]) ?>>
+                <?php if ($data["errors"]) :?>
+                    <p><?= $data["errors"] ?>
+                <?php endif ?>
+                <button type="submit" name="submit" value="find">Chercher</button>
+                <?php if ($data["suggestions"]) :?>
+                    <label for="suggestions">Aliment suggéré: </label>
+                    <select class="suggestions">
+                        <?php foreach($data["suggestions"] as $item) :?>
+                            <option value="option $item->key()" class="suggested-item"><?= htmlspecialchars($item["name"])  ?>
+                        <?php endforeach ?>
+                    </select>
+                    <button type="submit" name="add" value="add">Ajouter</button>
+                <?php endif ?>
             </form>
 
         </section>
