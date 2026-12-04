@@ -13,34 +13,26 @@ main{
 
 .features{
     display: flex;
+    flex: 1;
+    align-items: stretch;
 }
 
 main a{
     text-decoration: none;
     color: black;
+    padding: 0.5em;
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
+    border: solid black 1px;
+    border-radius: 4px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.404);
+    margin-right: 2em;
+    background-color: var(--color-white);
+    justify-content: space-around;
 }
 
 main a:hover{
     transition: 0.2s ease-in-out;
     transform: scale(1.05);
-}
-
-article{
-    padding: 0.5em;
-    margin-top: 0.5em;
-    margin-bottom: 0.5em;
-    /* border: solid black 1px; */
-    border-radius: 4px;
-    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.404);
-    gap: var(--gap-items);
-    margin-right: 2em;
-    width: 22vw;
-}
-
-article:nth-child(odd){
-    background-color: var(--color-alternative);
-}
-
-article:nth-child(even){
-    background-color: var(--color-white);
+    border: solid 4px var(--color-accent);
 }

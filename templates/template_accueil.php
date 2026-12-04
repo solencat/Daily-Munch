@@ -31,27 +31,26 @@
 
         <section class="features" aria-labelledby="features-title">
 
-        <a href="/tool">
-            <article class="feature-tool">            
-                <h3 id="feature-tools">Outils : IMC &amp; TDEE</h3>
-                <p>Calculer son indice de masse corporelle et estimer ses dépenses caloriques quotidiennes pour mieux adapter son alimentation.</p>
-                <ul class="feature-items">
-                    <li>IMC</li>
-                    <li>TDEE</li>
-                </ul>
-            </article>
-        </a>
+            <a href="/bmi">
+                <article class="feature-tool">            
+                    <h3 id="feature-tools">Outils : IMC &amp; TDEE</h3>
+                    <p>Calculer son indice de masse corporelle et estimer ses dépenses caloriques quotidiennes</p>
+                </article>
+            </a>
 
-            <article class="feature-meal">            
-                <h3 id="feature-tools">Enregistrer un repas</h3>
-                <p>Enregister chaque ingrédient de son repas pour visualiser les calories ingérées.</p>
-            </article>
+            <a href="/meal">
+                <article class="feature-meal">            
+                    <h3 id="feature-tools">Enregistrer un repas</h3>
+                    <p>Enregister chaque ingrédient de son repas pour visualiser les calories ingérées.</p>
+                </article>                  
+            </a>
 
-            <article class="feature-tracker">            
-                <h3 id="feature-track">Suivre son evolution</h3>
-                <p>Regarder l'évolution du poids ou voir les repas enregistré</p>
-                <a class="btn" href="/track">Suivi</a>
-            </article>
+            <a href="/tracker">
+                <article class="feature-tracker">            
+                    <h3 id="feature-track">Suivre son evolution</h3>
+                    <p>Regarder l'évolution du poids ou voir les repas enregistré</p>
+                </article>
+            </a>
         </section>
     </main>
         
