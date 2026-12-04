@@ -15,12 +15,13 @@
         <link rel="stylesheet" href="css/variables.css">
         <link rel="stylesheet" href="css/header.css">
         <link rel="stylesheet" href="css/footer.css">
+        <link rel="stylesheet" href="css/repas.css">
     </head>
 
     <body>
         <?php include __DIR__ . "/components/component_header.php"; ?>
 
-        <section id="meal">
+        <section id="searchProduct">
             <form action="" method="post">
                 <label for="query">Rechercher</label>
                 <input type="text" name="query" id="query" placeholder="Confiture, Steak Haché, Frites..." value=<?= htmlspecialchars($data["food"]) ?>>
@@ -31,13 +32,31 @@
                 <?php if ($data["suggestions"]) :?>
                     <label for="suggestions">Aliment suggéré: </label>
                     <select class="suggestions">
-                        <?php foreach($data["suggestions"] as $item) :?>
-                            <option value="option $item->key()" class="suggested-item"><?= htmlspecialchars($item["name"])  ?>
+                        <?php foreach($data["suggestions"] as $key=>$item) :?>
+                            <option value="option<?= $key ?>>" class="suggested-item"><?= htmlspecialchars($item["name"])  ?>
                         <?php endforeach ?>
                     </select>
                     <button type="submit" name="add" value="add">Ajouter</button>
                 <?php endif ?>
             </form>
+        </section>
+
+        <section id="meal">
+            <article>
+                <h1>Mon repas</h1>
+                <div class="breakfast">
+                    
+                </div>
+                <div class="diner">
+                    
+                </div>
+                <div class="supper">
+                    
+                </div>
+                <div class="extra">
+                    
+                </div>
+            </article>
 
         </section>
 

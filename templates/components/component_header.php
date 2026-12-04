@@ -15,10 +15,14 @@
                 >ACCUEIL</a>
             </li>
             <li>
-                <a href="./meal">REPAS</a>
+                <a href="./meal"
+                <?= $currentPage == "/meal" ? "class='tab-active'" : ""?>
+                >REPAS</a>
             </li>
             <li>
-                <a href="./outils.html">OUTILS</a>
+                <a href="./tools"
+                <?= $currentPage == "/tools" ? "class='tab-active'" : ""?>
+                >OUTILS</a>
             </li>
             <li>
                 <a href="./suivi.html">SUIVI</a>
