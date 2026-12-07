@@ -21,44 +21,80 @@
     <body>
         <?php include __DIR__ . "/components/component_header.php"; ?>
 
-        <section id="searchProduct">
-            <form action="" method="post">
-                <label for="query">Rechercher</label>
-                <input type="text" name="query" id="query" placeholder="Confiture, Steak Haché, Frites..." value=<?= htmlspecialchars($data["food"]) ?>>
-                <?php if ($data["errors"]) :?>
-                    <p><?= $data["errors"] ?>
-                <?php endif ?>
-                <button type="submit" name="submit" value="find">Chercher</button>
-                <?php if ($data["suggestions"]) :?>
-                    <label for="suggestions">Aliment suggéré: </label>
-                    <select class="suggestions">
-                        <?php foreach($data["suggestions"] as $key=>$item) :?>
-                            <option value="option<?= $key ?>>" class="suggested-item"><?= htmlspecialchars($item["name"])  ?>
-                        <?php endforeach ?>
-                    </select>
-                    <button type="submit" name="add" value="add">Ajouter</button>
-                <?php endif ?>
-            </form>
-        </section>
+    <main>
+        <!-- Affichage des horaires de repas : Petit déjeuner / Repas / Diner -->
+        <div class="meal-type">
+            <span class="meal-label">Type: </span>
+            <div class="meal-buttons"></div>
+        </div>
 
-        <section id="meal">
-            <article>
-                <h1>Mon repas</h1>
-                <div class="breakfast">
-                    
-                </div>
-                <div class="diner">
-                    
-                </div>
-                <div class="supper">
-                    
-                </div>
-                <div class="extra">
-                    
-                </div>
-            </article>
+        <!-- Barre de recherche et boutons d'actions suite aux résultats de la recherche -->
+        <div class="main-grid">
+            <section class="card" aria-labelledby="search-title">
+                <h2 id="search-title">Rechercher un aliment</h2>
+                <input
+                    id="food-search"
+                    type="text"
+                    placeholder="Taper au moins 3 caractères..."
+                    aria-describedby="search-status"
+                >
+                <p id="search-status" class="search-status" aria-live="polite">
+                    Tapez au moins 3 caractères pour lancer la recherche.
+                </p>
+                <ul id="search-results-list" class="search-results" aria-label="Résultats de recherche" hidden></ul>
+            </section>
 
+            <!-- Affichage d'une aide à l'insertion -->
+            <aside class="card" aria-labelledby="selected-title">
+                <h2 id="selected-title">Article sélectionné</h2>
+                <div id="selected-empty" class="selected-empty">
+                    <p>Sélectionnez un résultat pour voir son nom et ses calories.</p>
+                    <ol class="empty-aid">
+                        <li>Tapez au moins 3 caractères</li>
+                        <li>Choisissez un aliment dans la liste</li>
+                        <li>Régler la quantité puis ajouter</li>
+                    </ol>
+                </div>
+
+                <!--  Transformation vers l'aliment à insérer (initialement caché)-->
+                <div id="selected-content" class="selected-content" hidden>
+                    <!-- Champ nom du produit -->
+                    <div class="selected-field">
+                        <span class="label">Produit</span>
+                        <span class="value" id="selected-name"></span>
+                    </div>
+                    <!-- Champs calories 100/g -->
+                    <div class="selected-field">
+                        <span class="label">Calories / 100 g</span>
+                        <span class="value" id="selected-calories"></span>
+                    </div>
+                    <!-- Champs quantité -->
+                    <div class="quantity-field">
+                        <div class="quantity-row">
+                            <label for="selected-quantity">Quantité (g)</label>
+                            <span id="selected-total" class="selected-total">Total : </span>
+                        </div>
+                        <input id="selected-quantity" type="number" min="0.1" step="0.1" value="100" inputmode="decimal">
+                    </div>
+                    <div class="selected-actions">
+                        <button id="insert-btn" type="button">Ajouter au repas</button>
+                        <button id="reset-btn" type="button">Réinitialiser</button>
+                    </div>
+                    <p id="selected-feedback" class="selected-feedback" aria-live="polite"></p>
+                </div>
+            </aside>
+        </div>
+
+        <section class="card log-section" aria-labelledby="log-title">
+            <div class="log-header">
+                <h2 id="log-title">Tous les repas</h2>
+                <span id="meal-total" class="meal-total"></span>
+            </div>
+            <div id="meal-list"></div>
+            <div id="empty-state">Aucun article ajouté.</div>
+            <p id="app-status" class="app-status" aria-live="polite"></p>
         </section>
+    </main>
 
         <?php include __DIR__ . "/components/component_footer.php"; ?>
     </body>
