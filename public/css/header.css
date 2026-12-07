@@ -1,18 +1,13 @@
-/* Changing default behaviour for padding, margin and font */
-body{
-    padding: 0;
-    margin: 0;
-    font-family: var(--font);
-}
-
 header{
+    width: stretch;
     display: flex;
     justify-content: space-between;
     align-items: center;
     background-color: var(--color-primary);
-    margin: 0.5em;
-    padding: 1em;
-    border-radius: 4px;
+    margin: var(--margin-small);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    font-family: var(--font);
 }
 
 /* 1st part of header (left or top in small screens) */
