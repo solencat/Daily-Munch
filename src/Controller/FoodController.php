@@ -14,7 +14,7 @@ class FoodController extends AbstractController
         $this->foodRepository = new FoodRepository();
     }
 
-    //Méthode qui affiche la page d'accueil
+    //Méthode qui affiche la page de repas
     public function meal(): mixed
     {
         $data = [];
@@ -50,5 +50,42 @@ class FoodController extends AbstractController
         }
 
         return $this->render('Repas', 'Enregistrer son repas - Food Logging', $data);
+    }
+
+    public function search(): void{
+
+        // Vérification que l'utilisateur est connecté
+        if (!isset($_SESSION["user"])) {
+            header('Location:/');
+        }
+
+        // Schéma de validation
+        $schema = Validator::isAssociative([
+            "query" => Validator::isString()
+                ->pipe("trim")
+                ->notempty("Recherche vide")
+                ->required("Pas d'entrée reçu")
+                ->minLength(3, "La recherche doit faire au moins 3 caractères de long")
+        ]);
+
+        // Vérification de l'entrée de $_GET par rapport au schéma au dessus
+        [$valid, $validatedData, $errors] = $schema->tryValidate($_GET);
+        
+        // Vérification de la validité de la requête
+        if (!$valid) {
+            $messages = array_map(
+                static fn ($error) => $error->getMessage(),
+                $errors
+            );
+
+            // Envoi de l'erreur et arrêt
+            $this->jsonResponse(["errors" => $messages], 422);
+            return;
+        }
+
+        $this->jsonResponse([
+            "results" => $this->foodRepository->searchFood($validatedData["query"])
+        ]);
+
     }
 }
