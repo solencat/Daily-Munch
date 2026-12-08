@@ -54,8 +54,9 @@ class FoodRepository{
         try{
             // Requête
             $sql = "SELECT f.code, f.name, f.kcal_100g FROM food f
-                WHERE f.name LIKE ?";
-                // LIMIT 5";
+                WHERE f.name LIKE ?
+                ORDER BY f.name
+                LIMIT 5";
             
             // Préparation de la requête
             $stmt = $this->connexion->prepare($sql);
