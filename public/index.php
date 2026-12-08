@@ -47,6 +47,9 @@ switch ($path) {
     case '/meal':
         $foodController->meal();
         break;
+    case '/meal/search':
+        $foodController->search();
+        break;
     case '/bmi':
         $toolController->bmi();
         break;
