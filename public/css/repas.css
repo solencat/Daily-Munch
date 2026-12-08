@@ -10,9 +10,7 @@
     --success-color: #22c55e;
 }
 
-[hidden] {
-    display: none !important;
-}
+
 
 main {
     background-color: var(--color-alternative);
@@ -67,7 +65,7 @@ main {
 }
 
 .meal-buttons button.active {
-    background: var(--color-accent);
+    background: var(--color-secondary);
     border-color: var(--color-accent);
     font-weight: 700;
 }
@@ -476,6 +474,10 @@ main {
 
 .app-status.error {
     color: #fca5a5;
+}
+
+[hidden] {
+    display: none !important;
 }
 
 @media (max-width: 820px) {
