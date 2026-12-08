@@ -24,15 +24,27 @@ let selectedFood = null;
 /* ------------------------- */
 
 
+// Formate les calories pour l'affichage
+function formatKcal (value) {
+    const kcal = Number(value);
+
+    if (Number.isNaN(kcal)) {
+        return `${value} kcal`;
+    }
+
+    return `${kcal.toLocaleString("fr-FR", { maximumFractionDigits: 2 })} kcal`;
+};
+
+
 // Vide la liste et met à jour le message de statut
-const resetResults = (message) => {
+function resetResults (message) {
     resultsList.replaceChildren();
     resultsList.hidden = true;
     searchStatus.textContent = message;
 };
 
 // Remplit la zone "Article sélectionné"
-const selectFood = (food, button) => {
+function selectFood (food, button) {
     selectedFood = food;
 
     selectedName.textContent = food.name;
@@ -49,7 +61,7 @@ const selectFood = (food, button) => {
 };
 
 // Affiche les résultats sous forme de boutons
-const renderResults = (foods) => {
+function renderResults (foods) {
     resultsList.replaceChildren();
 
     if (!foods.length) {
@@ -97,7 +109,8 @@ const renderResults = (foods) => {
 };
 
 // Interroge le serveur et affiche les résultats
-const searchFoods = async (query) => {
+async function searchFoods (query) {
+
     // Annule la requête précédente pour éviter les résultats dans le désordre
     if (currentController) {
         currentController.abort();
@@ -107,7 +120,7 @@ const searchFoods = async (query) => {
     searchStatus.textContent = "Recherche en cours...";
 
     try {
-        const response = await fetch(`/food/search?query=${encodeURIComponent(query)}`, {
+        const response = await fetch(`/meal/search?query=${encodeURIComponent(query)}`, {
             headers: { Accept: "application/json" },
             signal: currentController.signal
         });
