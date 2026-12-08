@@ -25,7 +25,11 @@
         <!-- Affichage des horaires de repas : Petit déjeuner / Repas / Diner -->
         <div class="meal-type">
             <span class="meal-label">Type: </span>
-            <div class="meal-buttons"></div>
+            <div class="meal-buttons" role="group" aria-label="Type de repas">
+                <button type="button" data-meal="petit-dejeuner" aria-pressed="false">Petit-Déjeuner</button>
+                <button type="button" data-meal="repas" class="active" aria-pressed="true">Repas</button>
+                <button type="button" data-meal="souper" aria-pressed="false">Souper</button>
+            </div>
         </div>
 
         <!-- Barre de recherche et boutons d'actions suite aux résultats de la recherche -->
@@ -97,5 +101,7 @@
     </main>
 
         <?php include __DIR__ . "/components/component_footer.php"; ?>
+
+        <script src="js/repas.js" defer></script>
     </body>
 </html>
